@@ -19,42 +19,18 @@ def create_model(
     ]
 
     preprocessor = ColumnTransformer(
-        transformers=[
-            (
-                "crop_encoder",
-                OneHotEncoder(
-                    handle_unknown="ignore",
-                ),
-                categorical_features,
-            ),
-        ],
+        [("crop_encoder", OneHotEncoder(handle_unknown="ignore"), categorical_features)],
         remainder="passthrough",
     )
 
     model = XGBRegressor(
         objective="reg:squarederror",
-        n_estimators=n_estimators,
-        learning_rate=learning_rate,
-        max_depth=max_depth,
-        subsample=subsample,
-        colsample_bytree=colsample_bytree,
-        min_child_weight=min_child_weight,
-        reg_lambda=reg_lambda,
-        random_state=42,
-        n_jobs=-1,
+        n_estimators=n_estimators, learning_rate=learning_rate,
+        max_depth=max_depth, subsample=subsample,
+        colsample_bytree=colsample_bytree, min_child_weight=min_child_weight,
+        reg_lambda=reg_lambda, random_state=42, n_jobs=-1,
     )
 
-    pipeline = Pipeline(
-        steps=[
-            (
-                "preprocessor",
-                preprocessor,
-            ),
-            (
-                "model",
-                model,
-            ),
-        ]
-    )
+    pipeline = Pipeline([("preprocessor", preprocessor), ("model", model)])
 
     return pipeline

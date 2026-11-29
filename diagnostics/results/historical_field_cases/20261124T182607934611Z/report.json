@@ -1,0 +1,404 @@
+{
+  "created_at_utc": "2026-11-24T18:26:07.934611+00:00",
+  "evaluation_type": "exploratory_historical_field_comparison",
+  "model": {
+    "file": "C:\\Users\\hzsof\\Documents\\SZE-GIVK Mérnökinfó\\2025-2026-2\\Szakdolgozat\\digital-farm\\digital-farm-backend\\ml\\models\\scenario_xgboost_v2\\20260929T191958104775Z\\scenario_xgboost_v2.joblib",
+    "version": "20260929T191958104775Z",
+    "variant": "v2",
+    "training_year_min": 2005,
+    "training_year_max": 2025
+  },
+  "limitations": [
+    "Exact correspondence to the published fields is not verified.",
+    "Active parcel soil may not represent historical soil conditions.",
+    "Weather and historical yield inputs are county-level data.",
+    "Reported and predicted yield moisture bases are not verified.",
+    "Temporal independence from model training is not guaranteed.",
+    "Scenario differences are exploratory comparisons.",
+    "Total production uses the selected application's parcel area.",
+    "Application scenario predictions may already be rounded."
+  ],
+  "cases": [
+    {
+      "case_id": "tabajd_wheat_2017",
+      "location": "Tabajd",
+      "expected_county": "Fejér",
+      "crop": "wheat",
+      "harvest_year": 2017,
+      "reported_yield_t_ha": 6.8,
+      "reported_field_area_ha": 7.0,
+      "source_url": "https://agroforum.hu/hazikert-2/haz-taj-blog/egy-csoda-amit-csinalsz-erno-dehogy-kenyeret-az-asztalra-nyari-betakaritasi-beszamolo-2017/",
+      "season_start_year": 2016,
+      "parcel": {
+        "id": 31,
+        "name": "BúzaTeszt",
+        "official_area_ha": 7.0,
+        "county_name": "Fejér"
+      },
+      "active_soil": {
+        "source": "soilgrids",
+        "measured_at": null,
+        "soil_ph": 7.7,
+        "soil_soc_g_kg": 17.95,
+        "soil_clay_pct": 18.56
+      },
+      "recent_yield_mean_t_ha": 5.3340000000000005,
+      "recent_yield_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "actual_weather_model_inputs": {
+        "crop": "wheat",
+        "soil_ph": 7.7,
+        "soil_soc_g_kg": 17.95,
+        "soil_clay_pct": 18.56,
+        "season_temperature_c": 9.999,
+        "season_precipitation_mm": 439.62,
+        "recent_yield_mean_t_ha": 5.3340000000000005
+      },
+      "results": [
+        {
+          "scenario": "actual_weather",
+          "temperature_c": 9.999,
+          "precipitation_mm": 439.62,
+          "predicted_yield_t_ha": 5.53883171081543,
+          "estimated_total_t": 38.77182197570801,
+          "reported_yield_t_ha": 6.8,
+          "difference_t_ha": -1.2611682891845701,
+          "absolute_difference_t_ha": 1.2611682891845701,
+          "difference_pct": -18.546592488008386
+        },
+        {
+          "scenario": "dry_hot",
+          "temperature_c": 11.147,
+          "precipitation_mm": 452.01,
+          "predicted_yield_t_ha": 5.607,
+          "estimated_total_t": 39.249,
+          "reported_yield_t_ha": 6.8,
+          "difference_t_ha": -1.1929999999999996,
+          "absolute_difference_t_ha": 1.1929999999999996,
+          "difference_pct": -17.54411764705882
+        },
+        {
+          "scenario": "expected",
+          "temperature_c": 10.866,
+          "precipitation_mm": 541.19,
+          "predicted_yield_t_ha": 5.771,
+          "estimated_total_t": 40.397,
+          "reported_yield_t_ha": 6.8,
+          "difference_t_ha": -1.029,
+          "absolute_difference_t_ha": 1.029,
+          "difference_pct": -15.13235294117647
+        },
+        {
+          "scenario": "wet_cool",
+          "temperature_c": 10.382,
+          "precipitation_mm": 609.38,
+          "predicted_yield_t_ha": 5.675,
+          "estimated_total_t": 39.725,
+          "reported_yield_t_ha": 6.8,
+          "difference_t_ha": -1.125,
+          "absolute_difference_t_ha": 1.125,
+          "difference_pct": -16.544117647058822
+        }
+      ],
+      "application_scenario_output": {
+        "county_name": "Fejér",
+        "crop": "wheat",
+        "target_season_start_year": 2016,
+        "recent_yield_mean_t_ha": 5.334,
+        "recent_yield_years": [
+          2012,
+          2013,
+          2014,
+          2015,
+          2016
+        ],
+        "soil": {
+          "soil_ph": 7.7,
+          "soil_soc_g_kg": 17.95,
+          "soil_clay_pct": 18.56
+        },
+        "scenarios": {
+          "dry_hot": {
+            "temperature_c": 11.147,
+            "precipitation_mm": 452.01,
+            "predicted_yield_t_ha": 5.607,
+            "estimated_total_t": 39.249
+          },
+          "expected": {
+            "temperature_c": 10.866,
+            "precipitation_mm": 541.19,
+            "predicted_yield_t_ha": 5.771,
+            "estimated_total_t": 40.397
+          },
+          "wet_cool": {
+            "temperature_c": 10.382,
+            "precipitation_mm": 609.38,
+            "predicted_yield_t_ha": 5.675,
+            "estimated_total_t": 39.725
+          }
+        },
+        "model_type": "scenario_xgboost_actual_weather",
+        "model_version": "v2/20260929T191958104775Z"
+      }
+    },
+    {
+      "case_id": "tabajd_barley_2017",
+      "location": "Tabajd",
+      "expected_county": "Fejér",
+      "crop": "barley",
+      "harvest_year": 2017,
+      "reported_yield_t_ha": 5.5,
+      "reported_field_area_ha": 25.0,
+      "source_url": "https://agroforum.hu/hazikert-2/haz-taj-blog/egy-csoda-amit-csinalsz-erno-dehogy-kenyeret-az-asztalra-nyari-betakaritasi-beszamolo-2017/",
+      "season_start_year": 2016,
+      "parcel": {
+        "id": 32,
+        "name": "ÁrpaTeszt",
+        "official_area_ha": 25.0,
+        "county_name": "Fejér"
+      },
+      "active_soil": {
+        "source": "soilgrids",
+        "measured_at": null,
+        "soil_ph": 7.62,
+        "soil_soc_g_kg": 15.32,
+        "soil_clay_pct": 18.95
+      },
+      "recent_yield_mean_t_ha": 5.012,
+      "recent_yield_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "actual_weather_model_inputs": {
+        "crop": "barley",
+        "soil_ph": 7.62,
+        "soil_soc_g_kg": 15.32,
+        "soil_clay_pct": 18.95,
+        "season_temperature_c": 9.999,
+        "season_precipitation_mm": 439.62,
+        "recent_yield_mean_t_ha": 5.012
+      },
+      "results": [
+        {
+          "scenario": "actual_weather",
+          "temperature_c": 9.999,
+          "precipitation_mm": 439.62,
+          "predicted_yield_t_ha": 5.378011226654053,
+          "estimated_total_t": 134.45028066635132,
+          "reported_yield_t_ha": 5.5,
+          "difference_t_ha": -0.12198877334594727,
+          "absolute_difference_t_ha": 0.12198877334594727,
+          "difference_pct": -2.2179776971990415
+        },
+        {
+          "scenario": "dry_hot",
+          "temperature_c": 11.147,
+          "precipitation_mm": 452.01,
+          "predicted_yield_t_ha": 5.458,
+          "estimated_total_t": 136.45000000000002,
+          "reported_yield_t_ha": 5.5,
+          "difference_t_ha": -0.041999999999999815,
+          "absolute_difference_t_ha": 0.041999999999999815,
+          "difference_pct": -0.7636363636363602
+        },
+        {
+          "scenario": "expected",
+          "temperature_c": 10.866,
+          "precipitation_mm": 541.19,
+          "predicted_yield_t_ha": 5.622,
+          "estimated_total_t": 140.55,
+          "reported_yield_t_ha": 5.5,
+          "difference_t_ha": 0.12199999999999989,
+          "absolute_difference_t_ha": 0.12199999999999989,
+          "difference_pct": 2.218181818181816
+        },
+        {
+          "scenario": "wet_cool",
+          "temperature_c": 10.382,
+          "precipitation_mm": 609.38,
+          "predicted_yield_t_ha": 5.526,
+          "estimated_total_t": 138.15,
+          "reported_yield_t_ha": 5.5,
+          "difference_t_ha": 0.0259999999999998,
+          "absolute_difference_t_ha": 0.0259999999999998,
+          "difference_pct": 0.4727272727272691
+        }
+      ],
+      "application_scenario_output": {
+        "county_name": "Fejér",
+        "crop": "barley",
+        "target_season_start_year": 2016,
+        "recent_yield_mean_t_ha": 5.012,
+        "recent_yield_years": [
+          2012,
+          2013,
+          2014,
+          2015,
+          2016
+        ],
+        "soil": {
+          "soil_ph": 7.62,
+          "soil_soc_g_kg": 15.32,
+          "soil_clay_pct": 18.95
+        },
+        "scenarios": {
+          "dry_hot": {
+            "temperature_c": 11.147,
+            "precipitation_mm": 452.01,
+            "predicted_yield_t_ha": 5.458,
+            "estimated_total_t": 136.45
+          },
+          "expected": {
+            "temperature_c": 10.866,
+            "precipitation_mm": 541.19,
+            "predicted_yield_t_ha": 5.622,
+            "estimated_total_t": 140.55
+          },
+          "wet_cool": {
+            "temperature_c": 10.382,
+            "precipitation_mm": 609.38,
+            "predicted_yield_t_ha": 5.526,
+            "estimated_total_t": 138.15
+          }
+        },
+        "model_type": "scenario_xgboost_actual_weather",
+        "model_version": "v2/20260929T191958104775Z"
+      }
+    },
+    {
+      "case_id": "regoly_maize_2022_22-2-22",
+      "location": "Regöly",
+      "expected_county": "Tolna",
+      "crop": "maize",
+      "harvest_year": 2022,
+      "reported_yield_t_ha": 5.89,
+      "reported_field_area_ha": null,
+      "source_url": "https://www.magyarkukoricaklub.hu/data/file/2022/12/13/tajekoztato-a-xiv_ktv.pdf?show=",
+      "season_start_year": 2022,
+      "parcel": {
+        "id": 30,
+        "name": "KukoricaTeszt",
+        "official_area_ha": 25.0,
+        "county_name": "Tolna"
+      },
+      "active_soil": {
+        "source": "soilgrids",
+        "measured_at": null,
+        "soil_ph": 7.54,
+        "soil_soc_g_kg": 17.6,
+        "soil_clay_pct": 25.61
+      },
+      "recent_yield_mean_t_ha": 8.236,
+      "recent_yield_years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "actual_weather_model_inputs": {
+        "crop": "maize",
+        "soil_ph": 7.54,
+        "soil_soc_g_kg": 17.6,
+        "soil_clay_pct": 25.61,
+        "season_temperature_c": 16.439,
+        "season_precipitation_mm": 358.64,
+        "recent_yield_mean_t_ha": 8.236
+      },
+      "results": [
+        {
+          "scenario": "actual_weather",
+          "temperature_c": 16.439,
+          "precipitation_mm": 358.64,
+          "predicted_yield_t_ha": 6.176257133483887,
+          "estimated_total_t": 154.40642833709717,
+          "reported_yield_t_ha": 5.89,
+          "difference_t_ha": 0.28625713348388704,
+          "absolute_difference_t_ha": 0.28625713348388704,
+          "difference_pct": 4.860053200065994
+        },
+        {
+          "scenario": "dry_hot",
+          "temperature_c": 16.718,
+          "precipitation_mm": 406.7,
+          "predicted_yield_t_ha": 6.744,
+          "estimated_total_t": 168.6,
+          "reported_yield_t_ha": 5.89,
+          "difference_t_ha": 0.8540000000000001,
+          "absolute_difference_t_ha": 0.8540000000000001,
+          "difference_pct": 14.499151103565367
+        },
+        {
+          "scenario": "expected",
+          "temperature_c": 16.319,
+          "precipitation_mm": 451.81,
+          "predicted_yield_t_ha": 7.887,
+          "estimated_total_t": 197.17499999999998,
+          "reported_yield_t_ha": 5.89,
+          "difference_t_ha": 1.9969999999999999,
+          "absolute_difference_t_ha": 1.9969999999999999,
+          "difference_pct": 33.90492359932089
+        },
+        {
+          "scenario": "wet_cool",
+          "temperature_c": 15.918,
+          "precipitation_mm": 476.51,
+          "predicted_yield_t_ha": 8.446,
+          "estimated_total_t": 211.15,
+          "reported_yield_t_ha": 5.89,
+          "difference_t_ha": 2.556,
+          "absolute_difference_t_ha": 2.556,
+          "difference_pct": 43.3955857385399
+        }
+      ],
+      "application_scenario_output": {
+        "county_name": "Tolna",
+        "crop": "maize",
+        "target_season_start_year": 2022,
+        "recent_yield_mean_t_ha": 8.236,
+        "recent_yield_years": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021
+        ],
+        "soil": {
+          "soil_ph": 7.54,
+          "soil_soc_g_kg": 17.6,
+          "soil_clay_pct": 25.61
+        },
+        "scenarios": {
+          "dry_hot": {
+            "temperature_c": 16.718,
+            "precipitation_mm": 406.7,
+            "predicted_yield_t_ha": 6.744,
+            "estimated_total_t": 168.6
+          },
+          "expected": {
+            "temperature_c": 16.319,
+            "precipitation_mm": 451.81,
+            "predicted_yield_t_ha": 7.887,
+            "estimated_total_t": 197.175
+          },
+          "wet_cool": {
+            "temperature_c": 15.918,
+            "precipitation_mm": 476.51,
+            "predicted_yield_t_ha": 8.446,
+            "estimated_total_t": 211.15
+          }
+        },
+        "model_type": "scenario_xgboost_actual_weather",
+        "model_version": "v2/20260929T191958104775Z"
+      }
+    }
+  ]
+}
