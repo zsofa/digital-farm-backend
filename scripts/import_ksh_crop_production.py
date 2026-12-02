@@ -14,7 +14,6 @@ FILES = {
     "barley": DATA_DIR / "stadat-mez0073-19.1.2.6-en.csv",
 }
 
-# KSH CSV match data to own data
 METRIC_HEADERS = {
     # Wheat
     "Harvested area, hectare": ("harvested_area", "ha"),
@@ -35,12 +34,10 @@ METRIC_HEADERS = {
 
 
 def parse_value(value):
-    # Numerical values -> 58 788 -> to Decimal('58788')
     value = value.strip()
     value = value.replace("\xa0", "")
     value = value.replace(" ", "")
 
-    # Handle missing values
     if value in {"", "-", "–", "..", ":"}:
         return None
 
@@ -50,8 +47,6 @@ def parse_value(value):
 
 
 def parse_csv_file(crop, file_path):
-    # Process csv
-    # Get only 19 county, only the needed units and 2000-2025 time interval
 
     records = []
     years = []
@@ -81,7 +76,6 @@ def parse_csv_file(crop, file_path):
 
                 continue
 
-            # Check if new metric unit started
             if first_column in METRIC_HEADERS:
                 active_metric, active_unit = (
                     METRIC_HEADERS[first_column]
@@ -89,18 +83,14 @@ def parse_csv_file(crop, file_path):
 
                 continue
 
-            # Winter or spring barley are not processed, should be skipped
             if first_column and not second_column:
                 active_metric = None
                 active_unit = None
 
                 continue
 
-            # Only process the line if the metric unit needed
             if active_metric is None:
                 continue
-
-            # Only megye -> county in the level name
 
             if "county" not in second_column.lower():
                 continue
@@ -166,7 +156,6 @@ def validate_records(crop_type, records):
         )
 
 
-# Create postgreSQl connection
 def get_connection():
     load_dotenv(BASE_DIR / ".env")
 
@@ -178,11 +167,9 @@ def get_connection():
         password=os.getenv("DB_PSW"),
     )
 
-# Load records into db
 def import_records(connection, crop, records):
     with connection.cursor() as cursor:
-        # If I run the script again,
-        # the old records of the crop will be removed to avoid duplication
+
 
         cursor.execute(
             """

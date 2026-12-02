@@ -1,4 +1,3 @@
-"""Read-only DB audit; writes reports only. Does not validate yield accuracy."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -60,7 +59,6 @@ def main():
     training = load_dataset()
     if training.empty or not np.isfinite(training[NUMERIC].to_numpy(float)).all():
         raise ValueError('Empty or non-finite training reference.')
-    # Current DB is a reference, not necessarily the exact original training snapshot.
     profiles = training[SOIL].drop_duplicates().to_numpy(float)
     scale = np.ptp(profiles, axis=0)
     scale[scale == 0] = 1.0

@@ -105,7 +105,6 @@ def process_weather_file(
         encoding="ascii"
     ) as file:
 
-        # First line contains grid indices: 1 ... 1233
         header = file.readline().split()
 
         header_grid_indices = [
@@ -130,7 +129,6 @@ def process_weather_file(
             if not line.strip():
                 continue
 
-            # HungaroMet uses fixed-width 8-character date field
             year = int(line[0:4])
 
             if year < START_YEAR:
@@ -155,8 +153,6 @@ def process_weather_file(
                     f"found {len(values)}."
                 )
 
-            # First of all, aggregate all gridpoints of each county
-            # into one daily county-level value
             for county_name, positions in county_positions.items():
 
                 daily_mean = (

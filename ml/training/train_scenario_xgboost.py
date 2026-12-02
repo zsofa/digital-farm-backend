@@ -238,13 +238,6 @@ def main():
     print(f"\nModel saved to:\n{model_file}")
     print(f"\nMetadata saved to:\n{metadata_file}")
 
-    print("\nIMPORTANT:")
-    print("- All 2005-2025 records were used for this deployment candidate.")
-    print("- No new accuracy estimate was calculated.")
-    print("- The application has NOT been switched to this model.")
-    print("- The existing production model was NOT overwritten.")
-    print("- No database tables were modified.")
-
 
 if __name__ == "__main__":
     main()

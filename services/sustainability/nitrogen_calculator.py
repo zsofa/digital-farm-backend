@@ -108,7 +108,6 @@ def calculate_nitrogen_removal_ratio(
     applied_nitrogen_kg_ha: float,
     removed_nitrogen_kg_ha: float,
 ) -> float | None:
-    """Estimated grain N removal relative to fertilizer N input (%)."""
     if applied_nitrogen_kg_ha <= 0:
         return None
 

@@ -89,7 +89,6 @@ def calculate_county_mean(
     with rasterio.open(raster_file) as src:
         print(f"Raster crs data: {src.crs}")
 
-        # County polygons must use the same CRs as the SoilGrids raster
         counties_projected = counties.to_crs(
             SOILGRIDS_CRS
         )
@@ -172,7 +171,7 @@ def calculate_property(
 
             total_depth += weight
 
-        # 0-30 cm thickness-weighted value
+        # 0-30 cm thickness weighted value
         raw_value = (
             weighted_sum
             / total_depth

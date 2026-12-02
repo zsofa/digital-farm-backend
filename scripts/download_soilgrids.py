@@ -25,8 +25,7 @@ DEPTHS = [
     "15-30cm"
 ]
 
-# SoilGrids native projection:
-# Interrupted Goode Homolosine, WGS84
+
 SOILGRIDS_PROJ = (
     "+proj=igh "
     "+lat_0=0 "
@@ -113,8 +112,7 @@ def download_layer(
         f"\nDownloading {coverage_id}..."
     )
 
-    # Verify that the requested coverage
-    # actually exists in SoilGrids.
+
     if coverage_id not in wcs.contents:
         raise ValueError(
             f"Coverage not found: {coverage_id}"

@@ -77,30 +77,25 @@ def check_result(result, historical_range):
         wet["predicted_yield_t_ha"],
     ]
 
-    # Hard plausibility check
     if any(value <= 0 for value in yields):
         warnings.append("non_positive_yield")
 
-    # Compare with historical crop range, with 25% tolerance.
     lower_limit = max(0, historical_range["min"] * 0.75)
     upper_limit = historical_range["max"] * 1.25
 
     if any(value < lower_limit or value > upper_limit for value in yields):
         warnings.append("outside_historical_range")
 
-    # Very large scenario response.
     scenario_spread = max(yields) - min(yields)
 
     if reference > 0 and scenario_spread / reference > 0.50:
         warnings.append("large_scenario_spread")
 
-    # Expected scenario far away from recent regional yield.
     expected_difference = abs(expected["predicted_yield_t_ha"] - reference)
 
     if reference > 0 and expected_difference / reference > 0.50:
         warnings.append("expected_far_from_recent_yield")
 
-    # Weather scenario construction should always follow this order.
     temperature_order_ok = (
         dry["temperature_c"]
         >= expected["temperature_c"]
@@ -119,7 +114,6 @@ def check_result(result, historical_range):
     if not precipitation_order_ok:
         warnings.append("invalid_precipitation_order")
 
-    # This is NOT necessarily an error, only something worth reviewing.
     if dry["predicted_yield_t_ha"] > wet["predicted_yield_t_ha"]:
         warnings.append("dry_hot_yield_above_wet_cool")
 

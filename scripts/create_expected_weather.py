@@ -30,22 +30,6 @@ def get_connection():
 
 
 def load_seasonal_weather(connection):
-    """
-    Load actual historical seasonal weather data.
-
-    Result structure:
-
-    {
-        ("Győr-Moson-Sopron", "maize"): [
-            {
-                "year": 1971,
-                "temperature": ...,
-                "precipitation": ...
-            },
-            ...
-        ]
-    }
-    """
 
     with connection.cursor() as cursor:
         cursor.execute(
@@ -104,22 +88,6 @@ def load_seasonal_weather(connection):
 
 
 def get_historical_training_targets(connection):
-    """
-    Determine historical ML training seasons from
-    the actually available KSH yield records.
-
-    Examples:
-
-    KSH maize yield 2025
-        -> season_start_year = 2025
-        -> 2025-03-01 ... 2025-10-31
-
-    KSH wheat yield 2025
-        -> season_start_year = 2024
-        -> 2024-09-01 ... 2025-07-31
-
-    Barley and wheat uses the same.
-    """
 
     with connection.cursor() as cursor:
         cursor.execute(
@@ -143,13 +111,10 @@ def get_historical_training_targets(connection):
 
         yield_year = int(yield_year)
 
-        # Maize is sown and harvested
-        # within the same calendar year.
+
         if crop == "maize":
             season_start_year = yield_year
 
-        # Wheat / barley season starts
-        # in the previous calendar year.
         elif crop in (
             "wheat",
             "barley",
@@ -203,13 +168,6 @@ def calculate_expected_temperature(
     historical_seasons,
     target_year,
 ):
-    """
-    1. Take the last 15 completed seasons
-       before the target season
-    2. Fit a linear temperature trend
-    3. Extrapolate the trend to the target year
-    """
-
     available = get_available_history(
         historical_seasons,
         target_year,
@@ -271,10 +229,6 @@ def calculate_expected_precipitation(
     historical_seasons,
     target_year,
 ):
-    """
-    the mean precipitation of the
-    previous 10 completed seasons
-    """
 
     available = get_available_history(
         historical_seasons,
@@ -413,10 +367,6 @@ def import_records(
     connection,
     records,
 ):
-    """
-    Replace the historical expected-weather
-    dataset with the newly calculated records.
-    """
 
     with connection.cursor() as cursor:
 

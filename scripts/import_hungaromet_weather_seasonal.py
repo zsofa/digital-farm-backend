@@ -236,9 +236,8 @@ def process_weather_file(
     grid_to_county,
     aggregation
 ):
-    # collects the given season's daily values
+
     totals = defaultdict(float)
-    # counts them
     day_counts = defaultdict(int)
 
     print(
@@ -252,7 +251,7 @@ def process_weather_file(
         encoding="ascii"
     ) as file:
 
-        # First row contains gridpoint indices 1..1233.
+
         header = file.readline().split()
 
         header_grid_indices = [
@@ -284,7 +283,6 @@ def process_weather_file(
             if not line.strip():
                 continue
 
-            # HungaroMet date field uses the first 8 characters 20250517 - year, month, day
             year = int(
                 line[0:4]
             )
